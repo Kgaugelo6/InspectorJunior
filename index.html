@@ -570,10 +570,7 @@
     <div class="container">
       <h2 class="section-title">Latest Comedy Videos</h2>
       <div class="videos-grid" id="videosGrid">
-        <div class="loading">
-          <div class="spinner"></div>
-          <p style="margin-top: 1rem;">Loading your videos...</p>
-        </div>
+        <!-- Videos will be loaded here -->
       </div>
     </div>
   </section>
@@ -625,8 +622,18 @@
   </footer>
 
   <script>
-    // YouTube channel handle
-    const channelHandle = '@juniordacosta-fr8xx';
+    // Your actual YouTube videos
+    const videos = [
+      { id: 'oqsFBBXkIJQ', title: 'Did you know?' },
+      { id: '6sauPVlTLkc', title: 'Did you know?' },
+      { id: 'V7dAn5nZmhw', title: 'Did you know?' },
+      { id: 'DtfOYiXwWOQ', title: 'Did you know?' },
+      { id: '9TfbNhLlviE', title: 'Did you know?' },
+      { id: 'BleFZg6oq3E', title: 'Did you know?' },
+      { id: 'qMfYRSONbb4', title: 'Did you know?' },
+      { id: '-K24nBW_VYs', title: 'Did you know?' },
+      { id: 'rQFpK2oWllE', title: 'Did you know?' }
+    ];
 
     // Social media links
     const socialLinks = [
@@ -669,31 +676,11 @@
       `).join('');
     }
 
-    // Render videos from YouTube
+    // Render videos
     function renderVideos() {
       const videosGrid = document.getElementById('videosGrid');
       
-      // Fetch YouTube videos (you'll need to implement this with YouTube API)
-      // For now, showing placeholder structure
-      const mockVideos = [
-        {
-          id: 'dQw4w9WgXcQ',
-          title: 'Episode 1: The Mystery Unfolds',
-          date: '2026-01-01'
-        },
-        {
-          id: 'dQw4w9WgXcQ',
-          title: 'Episode 2: Secrets Revealed',
-          date: '2026-01-08'
-        },
-        {
-          id: 'dQw4w9WgXcQ',
-          title: 'Episode 3: The Final Twist',
-          date: '2026-01-15'
-        }
-      ];
-
-      videosGrid.innerHTML = mockVideos.map(video => `
+      videosGrid.innerHTML = videos.map((video, index) => `
         <div class="video-card" onclick="openModal('${video.id}')">
           <div class="video-thumbnail">
             <img src="https://img.youtube.com/vi/${video.id}/maxresdefault.jpg" alt="${video.title}">
@@ -701,7 +688,7 @@
           </div>
           <div class="video-info">
             <div class="video-title">${video.title}</div>
-            <div class="video-date">${new Date(video.date).toLocaleDateString()}</div>
+            <div class="video-date">Video ${index + 1}</div>
           </div>
         </div>
       `).join('');
